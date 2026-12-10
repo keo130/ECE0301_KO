@@ -46,7 +46,7 @@
     }
 
     int VoltageDivider::get_num_resistors() const{
-        return (get_num_components()-1);
+        return get_num_resistors();
     }
 
     double VoltageDivider::get_source_voltage() const{
