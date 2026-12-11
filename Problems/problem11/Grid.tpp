@@ -3,6 +3,7 @@
 #include <stdexcept>
 #include <algorithm>
 
+template <typename T>
 const int Grid<T>::DEFAULT_SIZE = 15;
 
 template <typename T>
@@ -35,7 +36,8 @@ Grid<T>::~Grid()
 {
   clear();
   delete[] data;
-}
+};
+
 template <typename T>
 int Grid<T>::get_size() const
 {
@@ -51,7 +53,8 @@ T *Grid<T>::get_cell(Location loc) const
   return data[loc.row * size + loc.col];
 }
 
-void Grid::set_cell(Location loc, int *val)
+template <typename T>
+void Grid<T>::set_cell(Location loc, T *val)
 {
   if (loc.row < 0 || loc.col < 0 || loc.row >= size || loc.col >= size)
   {
@@ -61,8 +64,8 @@ void Grid::set_cell(Location loc, int *val)
   delete data[index];
   data[index] = val;
 }
-
-bool Grid::move(Location from, Location to)
+template <typename T>
+bool Grid<T>::move(Location from, Location to)
 {
   if (from.row < 0 || from.col < 0 || from.row >= size || from.col >= size ||
       to.row < 0 || to.col < 0 || to.row >= size || to.col >= size)
@@ -81,8 +84,8 @@ bool Grid::move(Location from, Location to)
   data[from_index] = nullptr;
   return true;
 }
-
-void Grid::clear()
+template <typename T>
+void Grid<T>::clear()
 {
   for (int r = 0; r < size; r++)
   {
@@ -92,8 +95,8 @@ void Grid::clear()
     }
   }
 }
-
-void Grid::resize(int new_size)
+template <typename T>
+void Grid<T>::resize(int new_size)
 {
   if (new_size <= 0)
   {
