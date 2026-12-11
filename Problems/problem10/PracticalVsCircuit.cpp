@@ -2,6 +2,7 @@
 #include "PracticalVsCircuit.hpp"
 #include <vector>
 #include <cmath>
+#include <stdexcept>
 
 PracticalVsCircuit::PracticalVsCircuit(double vs, double rs, double rl)
     : VoltageDivider(vs, std::vector<double>{rs, rl}.data(), 2)
@@ -14,7 +15,7 @@ double PracticalVsCircuit::get_source_voltage() const
 }
 void PracticalVsCircuit::set_load(double rl)
 {
-    set_resistance(1,rl);
+    set_resistance(1, rl);
 }
 
 double PracticalVsCircuit::get_load_power() const
@@ -24,7 +25,11 @@ double PracticalVsCircuit::get_load_power() const
 
 bool PracticalVsCircuit::maximum_power_transfer(double rl)
 {
+    if (rl < 0)
+    {
+        throw std::invalid_argument("no");
+    }
     set_load(rl);
-    VoltageDivider::get_source_voltage();
-    return(std::abs(get_load_power() - (VoltageDivider::get_source_voltage() * VoltageDivider::get_source_voltage())) / 4 * get_resistance(0) < 1e-8);
+    double power = (VoltageDivider::get_source_voltage() * VoltageDivider::get_source_voltage()) / 4 * get_resistance(0);
+    return (std::abs(get_load_power() - power) < 1e-9);
 }
