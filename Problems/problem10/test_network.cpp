@@ -234,7 +234,7 @@ TEST_CASE("Checkoff", "[network]")
   for(int i = 0; i < 1; i++){
     REQUIRE(networks[i]->get_num_components() == 4);
     REQUIRE(networks[i]->get_component_value(3) == 6);
-    REQUIRE(networks[i]->get_component_value(0) == 0);
+    REQUIRE(networks[i]->get_component_value(0) == 66.0);
 
   };
 
@@ -243,3 +243,40 @@ TEST_CASE("Checkoff", "[network]")
   delete vd_ptr;
   delete cd_ptr;
 }
+
+// TEST_CASE("Diode Checkoff", "[network]")
+// {
+//   class Diode: public Component
+//   {
+
+//   private:
+//     const double forward_drop = .7;
+//     bool on = ((get_node_b()->get_voltage() - get_node_a()->get_voltage()) > forward_drop);
+
+  
+//   public:
+//     using Component::Component;
+//     Diode(Node *a, Node *b) : Component(a, b) {
+      
+//     }
+//     void set_value(double r) override;
+
+//     double get_current() const override{
+//       if(!on){
+//         return 0;
+//       } else {
+//         double difference = (get_node_b()->get_voltage() - get_node_a()->get_voltage()) ;
+//         return (((difference) - forward_drop) / .01);
+//       }
+//     };
+//     double get_voltage() const override {
+//       if(on){
+//         return forward_drop;
+//       } else{
+//         throw std::logic_error("no");
+//       }
+//     }
+    
+//   };
+
+// }

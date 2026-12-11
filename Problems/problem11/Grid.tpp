@@ -3,45 +3,46 @@
 #include <stdexcept>
 #include <algorithm>
 
-const int Grid::DEFAULT_SIZE = 15;
+const int Grid<T>::DEFAULT_SIZE = 15;
 
-Grid::Grid() : size(DEFAULT_SIZE)
+template <typename T>
+Grid<T>::Grid() : size(DEFAULT_SIZE)
 {
-  data = new int *[size * size];
+  data = new T *[size * size];
   // Start with every cell empty.
   for (int i = 0; i < size * size; i++)
   {
     data[i] = nullptr;
   }
 }
-
-Grid::Grid(int start_size)
+template <typename T>
+Grid<T>::Grid(int start_size)
 {
   if (start_size <= 0)
   {
     throw std::invalid_argument("Invalid grid size");
   }
   size = start_size;
-  data = new int *[size * size];
+  data = new T *[size * size];
   // Start with every cell empty.
   for (int i = 0; i < size * size; i++)
   {
     data[i] = nullptr;
   }
 }
-
-Grid::~Grid()
+template <typename T>
+Grid<T>::~Grid()
 {
   clear();
   delete[] data;
 }
-
-int Grid::get_size() const
+template <typename T>
+int Grid<T>::get_size() const
 {
   return size;
 }
-
-int *Grid::get_cell(Location loc) const
+template <typename T>
+T *Grid<T>::get_cell(Location loc) const
 {
   if (loc.row < 0 || loc.col < 0 || loc.row >= size || loc.col >= size)
   {
