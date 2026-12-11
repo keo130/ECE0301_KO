@@ -76,7 +76,7 @@ bool Grid<T>::move(Location from, Location to)
   {
     return false;
   }
-  int *val = get_cell(from);
+  T *val = get_cell(from);
   int from_index = from.row * size + from.col;
   int to_index = to.row * size + to.col;
   // Move the pointer; the element itself is not copied.
@@ -106,7 +106,7 @@ void Grid<T>::resize(int new_size)
   clear();
 
   // Allocate the new array of pointers, then swap it in.
-  int **new_grid = new int *[new_size * new_size];
+  T **new_grid = new T *[new_size * new_size];
   for (int i = 0; i < new_size * new_size; i++)
   {
     new_grid[i] = nullptr;
