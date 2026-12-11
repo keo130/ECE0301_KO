@@ -30,6 +30,6 @@ bool PracticalVsCircuit::maximum_power_transfer(double rl)
         throw std::invalid_argument("no");
     }
     set_load(rl);
-    double power = (VoltageDivider::get_source_voltage() * VoltageDivider::get_source_voltage()) / 4 * get_resistance(0);
+    double power = (VoltageDivider::get_source_voltage() * VoltageDivider::get_source_voltage()) / (4 * get_resistance(0));
     return (std::abs(get_load_power() - power) < 1e-9);
 }

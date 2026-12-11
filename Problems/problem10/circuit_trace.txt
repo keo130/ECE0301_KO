@@ -222,7 +222,7 @@ TRACE	set_component_value	2	1000	ok
 TRACE	set_node_voltage	0	0	ok
 TRACE	set_node_voltage	1	12	ok
 TRACE	set_node_voltage	2	6	ok
-CALL	maximum_power_transfer(1000)	0
+CALL	maximum_power_transfer(1000)	1
 SNAP	matched
 NN	3
 NC	3
