@@ -214,12 +214,32 @@ TEST_CASE("Network: Test VoltageDivider", "[network]")
 
 }
 
-// TEST_CASE("Network: Test CurrentDivider", "[network]")
-// {
-//   double current = 0.006;
-//   const int num = 2;
-//   double res[num] = {15000, 75000};
-//   CurrentDivider div(current, res, num);
+TEST_CASE("Network: Test CurrentDivider", "[network]")
+{
+  double current = 0.006;
+  const int num = 2;
+  double res[num] = {15000, 75000};
+  CurrentDivider div(current, res, num);
 
-//   // TODO
-// }
+  // TODO
+}
+
+TEST_CASE("Checkoff", "[network]")
+{
+  double res_val[3] = {2, 3, 6};
+  Network *vd_ptr = new VoltageDivider(66.0, res_val, 3);
+  Network *cd_ptr = new CurrentDivider(66.0, res_val, 3);
+  Network *networks[2] = {vd_ptr, cd_ptr};
+
+  for(int i = 0; i < 1; i++){
+    REQUIRE(networks[i]->get_num_components() == 4);
+    REQUIRE(networks[i]->get_component_value(3) == 6);
+    REQUIRE(networks[i]->get_component_value(0) == 0);
+
+  };
+
+  REQUIRE(networks[0]->get_num_nodes() != networks[1]->get_num_nodes());
+
+  delete vd_ptr;
+  delete cd_ptr;
+}
