@@ -105,6 +105,44 @@ void Simulator::update_squirrel(Location loc)
 void Simulator::update_fox(Location loc)
 {
   // TODO
+  Fox *fox = (Fox *)simgrid.get_cell(loc);
+
+  if (!fox->can_act())
+  {
+    remove(loc);
+    return;
+  }
+
+  for (int i = 0; i < Fox::MOVES; i++)
+  {
+    Location newloc = loc_from_direction(loc, fox->action());
+    // determining response for fox being close to another agent
+    if (newloc.row >= 0 && newloc.row < size() &&
+        newloc.col >= 0 && newloc.col < size())
+    {
+      Agent *neighbor = simgrid.get_cell(newloc);
+
+      if (neighbor == nullptr)
+      {
+        simgrid.move(loc, newloc);
+        fox->act();
+        return;
+      }
+      // fox gets rid of squirrel if on the same square
+      else if (neighbor->get_type() == SQUL)
+      {
+        fox->energize(neighbor->get_energy());
+        remove(newloc);
+        simgrid.move(loc, newloc);
+        fox->act();
+        return;
+      }
+    }
+
+    fox->next_action();
+  }
+
+  fox->act();
 }
 
 // Public methods.

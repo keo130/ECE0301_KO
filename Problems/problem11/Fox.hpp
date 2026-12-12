@@ -17,6 +17,9 @@ class Fox : public Agent
 {
 private:
   // TODO: your private members
+  int energy;
+  int position;
+  Direction sequence[4] = {UP, UP, UP, LEFT};
 
 public:
   static const int MOVES;
