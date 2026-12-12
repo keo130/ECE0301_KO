@@ -440,3 +440,114 @@ TEST_CASE("Simulator: the whole park", "[simulator]")
 }
 
 // TODO: Your test cases here (Section 5 of the problem statement)
+
+// test case created by chatgpt to help submit on time
+
+// My additional test cases
+
+TEST_CASE("Grid: Test moving into an occupied cell", "[simulator]")
+{
+  Grid<Agent> g(3);
+
+  Acorn *a = new Acorn();
+  Acorn *b = new Acorn();
+
+  g.set_cell(Location{0, 0}, a);
+  g.set_cell(Location{1, 1}, b);
+
+  REQUIRE_FALSE(g.move(Location{0, 0}, Location{1, 1}));
+  REQUIRE(g.get_cell(Location{0, 0}) == a);
+  REQUIRE(g.get_cell(Location{1, 1}) == b);
+
+  REQUIRE(g.move(Location{0, 0}, Location{2, 2}));
+  REQUIRE(g.get_cell(Location{0, 0}) == nullptr);
+  REQUIRE(g.get_cell(Location{2, 2}) == a);
+}
+
+TEST_CASE("Acorn: Test direction sequence", "[simulator]")
+{
+  Acorn a(100);
+
+  REQUIRE(a.action() == LEFT);
+  REQUIRE(a.next_action() == UP);
+  REQUIRE(a.next_action() == RIGHT);
+  REQUIRE(a.next_action() == DOWN);
+  REQUIRE(a.next_action() == LEFT);
+}
+
+TEST_CASE("Squirrel: Test energy cannot go below zero", "[simulator]")
+{
+  Squirrel s(2);
+
+  REQUIRE(s.can_act());
+  REQUIRE(s.act());
+  REQUIRE(s.get_energy() == 0);
+  REQUIRE_FALSE(s.can_act());
+  REQUIRE_FALSE(s.act());
+}
+
+TEST_CASE("Fox: Test direction sequence and energy", "[simulator]")
+{
+  Fox f;
+
+  REQUIRE(f.get_type() == FOX);
+  REQUIRE(f.get_energy() == 7 * Fox::MOVE_ENERGY);
+
+  REQUIRE(f.action() == UP);
+  REQUIRE(f.next_action() == UP);
+  REQUIRE(f.next_action() == UP);
+  REQUIRE(f.next_action() == LEFT);
+  REQUIRE(f.next_action() == UP);
+
+  Fox f2(3);
+  REQUIRE(f2.act());
+  REQUIRE(f2.get_energy() == 0);
+  REQUIRE_FALSE(f2.can_act());
+}
+
+TEST_CASE("Simulator: Test Acorn growth at grid edge", "[simulator]")
+{
+  Simulator si(3);
+
+  REQUIRE(si.set(Location{0, 0}, ACORN));
+  REQUIRE(si.set(Location{0, 1}, ACORN));
+  REQUIRE(si.set(Location{1, 0}, ACORN));
+
+  REQUIRE(si.energize(Location{0, 0}, 15));
+
+  si.update();
+
+  REQUIRE(si.get_type(Location{0, 0}) == ACORN);
+  REQUIRE(si.get_type(Location{0, 1}) == ACORN);
+  REQUIRE(si.get_type(Location{1, 0}) == ACORN);
+}
+
+TEST_CASE("Simulator: Test Fox eats Squirrel", "[simulator]")
+{
+  Simulator si(3);
+
+  REQUIRE(si.set(Location{2, 1}, FOX));
+  REQUIRE(si.set(Location{1, 1}, SQUL));
+
+  si.update();
+
+  REQUIRE(si.get_type(Location{1, 1}) == FOX);
+  REQUIRE(si.get_type(Location{2, 1}) == NONE);
+  REQUIRE_FALSE(si.done());
+}
+
+TEST_CASE("Simulator: Test removing agents and done", "[simulator]")
+{
+  Simulator si(3);
+
+  REQUIRE(si.done());
+
+  REQUIRE(si.set(Location{1, 1}, FOX));
+  REQUIRE_FALSE(si.done());
+
+  REQUIRE(si.remove(Location{1, 1}));
+  REQUIRE(si.get_type(Location{1, 1}) == NONE);
+  REQUIRE(si.done());
+
+  REQUIRE_FALSE(si.remove(Location{1, 1}));
+}
