@@ -6,50 +6,70 @@ const int Squirrel::MOVE_ENERGY = 5;
 Squirrel::Squirrel()
 {
   // TODO
+  energy = 4 * MOVE_ENERGY;
+  position = 0;
 }
 
 Squirrel::Squirrel(int e)
 {
   // TODO
+  energy = e;
+  position = 0;
 }
 
 AgentType Squirrel::get_type() const
 {
   // TODO
-  return NONE;
+  return SQUL;
 }
 
 int Squirrel::get_energy() const
 {
   // TODO
-  return 0;
+  return energy;
 }
 
 void Squirrel::energize(int e)
 {
   // TODO
+  energy += e;
 }
 
 Direction Squirrel::action() const
 {
   // TODO
-  return RIGHT;
+  return sequence[position];
 }
 
 Direction Squirrel::next_action()
 {
   // TODO
-  return RIGHT;
+  position = (position + 1) % MOVES;
+  return sequence[position];
 }
 
 bool Squirrel::can_act() const
 {
   // TODO
-  return false;
+  return energy > 0;
 }
 
 bool Squirrel::act()
 {
   // TODO
+  // if the squirell has eneough energy,use energy. if you still have energy after using energy, do the next action
+  if (energy > 0)
+  {
+    energy -= MOVE_ENERGY;
+
+    if (energy < 0)
+    {
+      energy = 0;
+    }
+
+    next_action();
+    return true;
+  }
+
   return false;
 }
