@@ -45,6 +45,7 @@ Direction Acorn::action() const
 Direction Acorn::next_action()
 {
     // TODO
+    //the mod keeps the position looping
     position = (position + 1) % MOVES;
     return sequence[position];
 }

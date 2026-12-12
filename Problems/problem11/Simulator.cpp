@@ -34,6 +34,29 @@ Location Simulator::loc_from_direction(Location loc, Direction dir)
 void Simulator::update_acorn(Location loc)
 {
   // TODO
+  Acorn *acorn = (Acorn *)simgrid.get_cell(loc);
+
+  if (!acorn->can_act())
+  {
+    acorn->energize(0);
+    return;
+  }
+
+  for (int i = 0; i < Acorn::MOVES; i++)
+  {
+    Location newloc = loc_from_direction(loc, acorn->action());
+
+    if (newloc.row >= 0 && newloc.row < size() &&
+        newloc.col >= 0 && newloc.col < size() &&
+        get_type(newloc) == NONE)
+    {
+      set(newloc, ACORN);
+      acorn->act();
+      return;
+    }
+
+    acorn->next_action();
+  }
 }
 
 void Simulator::update_squirrel(Location loc)
@@ -64,18 +87,59 @@ int Simulator::size() const
 AgentType Simulator::get_type(Location loc) const
 {
   // TODO
-  return NONE;
+  if (simgrid.get_cell(loc) == nullptr)
+  {
+    return NONE;
+  }
+
+  return simgrid.get_cell(loc)->get_type();
 }
 
 bool Simulator::set(Location loc, AgentType atype)
 {
   // TODO
-  return false;
+  if (get_type(loc) != NONE)
+  {
+    return false;
+  }
+
+  if (atype == ACORN)
+  {
+    simgrid.set_cell(loc, new Acorn());
+  }
+  else if (atype == SQUL)
+  {
+    simgrid.set_cell(loc, new Squirrel());
+  }
+  else if (atype == FOX)
+  {
+    simgrid.set_cell(loc, new Fox());
+  }
+  else
+  {
+    return false;
+  }
+
+  return true;
 }
 
 bool Simulator::done() const
 {
   // TODO
+  for (int r = 0; r < size(); r++)
+  {
+    for (int c = 0; c < size(); c++)
+    {
+      // checks the type of each agent in the simulation to see if a squirrel or fox is left with the nested for loop
+      AgentType type = get_type(Location{r, c});
+
+      if (type == SQUL || type == FOX)
+      {
+        return false;
+      }
+    }
+  }
+
   return true;
 }
 
