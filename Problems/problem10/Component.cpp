@@ -51,7 +51,7 @@ double Component::get_voltage() const
 }
 
 double Component::get_current() const
-{
+{ 
   // Derived classes can override this default.
   return 0.0;
 }
